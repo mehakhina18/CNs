@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNS — Restaurant Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#C0392B;
+  --gold:#D4A843;
+  --black:#080608;
+  --dark:#100D0E;
+  --card:#160F10;
+  --text:#F0E8DC;
+  --muted:#9A8878;
+  --border:rgba(212,168,67,0.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:DM Sans,sans-serif;
+}
+
+nav{
+  position:fixed;top:0;width:100%;
+  padding:20px;
+  background:#000;
+  display:flex;justify-content:space-between;
+  z-index:10;
+}
+
+nav a{color:white;text-decoration:none;}
+
+section{padding:100px 40px;}
+
+.hero{
+  text-align:center;
+  padding-top:140px;
+}
+
+.hero h1{
+  font-size:3rem;
+  color:var(--red);
+}
+
+/* MENU */
+#menu{background:var(--dark);}
+.tabs{
+  display:flex;flex-wrap:wrap;
+  gap:10px;justify-content:center;
+  margin-bottom:40px;
+}
+.tab{
+  padding:10px 18px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  color:var(--muted);
+}
+.tab.active{
+  background:var(--red);
+  color:#fff;
+}
+
+.panel{display:none;max-width:900px;margin:auto;}
+.panel.active{display:block;}
+
+.item{
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+.name{font-weight:500;}
+.desc{font-size:0.8rem;color:var(--muted);}
+.price{color:var(--gold);font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div><b>CNS Style Menu</b></div>
+  <div><a href="#menu">Menu</a></div>
+</nav>
+
+<div class="hero">
+  <h1>Milmasthon Restaurant</h1>
+  <p>Full Premium Menu Website</p>
+</div>
+
+<section id="menu">
+
+<div class="tabs">
+  <div class="tab active" onclick="openTab('soups')">Soups</div>
+  <div class="tab" onclick="openTab('starters')">Starters</div>
+  <div class="tab" onclick="openTab('noodles')">Noodles</div>
+  <div class="tab" onclick="openTab('rice')">Rice</div>
+  <div class="tab" onclick="openTab('fish')">Fish</div>
+  <div class="tab" onclick="openTab('prawns')">Prawns</div>
+  <div class="tab" onclick="openTab('chicken')">Chicken</div>
+  <div class="tab" onclick="openTab('beef')">Beef</div>
+  <div class="tab" onclick="openTab('dessert')">Dessert</div>
+</div>
+
+<!-- SOUPS -->
+<div class="panel active" id="soups">
+  <div class="item"><div class="name">Chicken Vegetable Soup</div><div class="desc">Chicken broth, carrot, cabbage, mushrooms, scallion</div><div class="price">PKR 350</div></div>
+  <div class="item"><div class="name">19B Special Soup</div><div class="desc">Chicken, prawn, fish, egg, mushrooms, soy sauce</div><div class="price">PKR 350</div></div>
+  <div class="item"><div class="name">Tom Yum Goong Prawn Soup</div><div class="desc">Prawn, lemongrass, chili, lime</div><div class="price">PKR 400</div></div>
+  <div class="item"><div class="name">Chicken Thai Soup</div><div class="desc">Chicken, ginger, lemon, green chili</div><div class="price">PKR 350</div></div>
+  <div class="item"><div class="name">Wonton Noodle Soup</div><div class="desc">Wonton, noodles, vegetables</div><div class="price">PKR 350</div></div>
+</div>
+
+<!-- STARTERS -->
+<div class="panel" id="starters">
+  <div class="item"><div class="name">Dhaka Fried Fish</div><div class="price">PKR 700</div></div>
+  <div class="item"><div class="name">Tempura Prawns</div><div class="price">PKR 750</div></div>
+  <div class="item"><div class="name">Chicken Strips</div><div class="price">PKR 680</div></div>
+  <div class="item"><div class="name">Fried Wonton</div><div class="price">PKR 450</div></div>
+  <div class="item"><div class="name">Dynamite Prawns</div><div class="price">PKR 780</div></div>
+  <div class="item"><div class="name">Dynamite Chicken</div><div class="price">PKR 700</div></div>
+</div>
+
+<!-- NOODLES -->
+<div class="panel" id="noodles">
+  <div class="item"><div class="name">Pad Thai Noodles</div><div class="price">PKR 600</div></div>
+  <div class="item"><div class="name">Chicken Chowmein</div><div class="price">PKR 500</div></div>
+  <div class="item"><div class="name">Vegetable Chowmein</div><div class="price">PKR 480</div></div>
+  <div class="item"><div class="name">Beef Chilli Chowmein</div><div class="price">PKR 580</div></div>
+</div>
+
+<!-- RICE -->
+<div class="panel" id="rice">
+  <div class="item"><div class="name">Egg Fried Rice</div><div class="price">PKR 450</div></div>
+  <div class="item"><div class="name">Chicken Fried Rice</div><div class="price">PKR 480</div></div>
+  <div class="item"><div class="name">Prawn Fried Rice</div><div class="price">PKR 550</div></div>
+</div>
+
+<!-- FISH -->
+<div class="panel" id="fish">
+  <div class="item"><div class="name">Fish Manchurian</div><div class="price">PKR 780</div></div>
+  <div class="item"><div class="name">Sweet & Sour Fish</div><div class="price">PKR 780</div></div>
+  <div class="item"><div class="name">Steam Fish</div><div class="price">PKR 1380</div></div>
+</div>
+
+<!-- PRAWNS -->
+<div class="panel" id="prawns">
+  <div class="item"><div class="name">Prawn Manchurian</div><div class="price">PKR 780</div></div>
+  <div class="item"><div class="name">Kung Pao Prawn</div><div class="price">PKR 780</div></div>
+</div>
+
+<!-- CHICKEN -->
+<div class="panel" id="chicken">
+  <div class="item"><div class="name">Chicken Manchurian</div><div class="price">PKR 680</div></div>
+  <div class="item"><div class="name">Sweet & Sour Chicken</div><div class="price">PKR 680</div></div>
+  <div class="item"><div class="name">Dragon Chicken</div><div class="price">PKR 780</div></div>
+</div>
+
+<!-- BEEF -->
+<div class="panel" id="beef">
+  <div class="item"><div class="name">Beef Chilli Dry</div><div class="price">PKR 780</div></div>
+  <div class="item"><div class="name">Beef Manchurian</div><div class="price">PKR 780</div></div>
+</div>
+
+<!-- DESSERT -->
+<div class="panel" id="dessert">
+  <div class="item"><div class="name">Chocolate Fudge Cake</div><div class="price">PKR 380</div></div>
+  <div class="item"><div class="name">Ice Cream</div><div class="price">PKR 400</div></div>
+</div>
+
+</section>
+
+<script>
+function openTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
