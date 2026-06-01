@@ -3,184 +3,710 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CNS — Restaurant Menu</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-
+<title>CNS — Chinese Restaurant | DHA Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --red:#C0392B;
-  --gold:#D4A843;
-  --black:#080608;
-  --dark:#100D0E;
-  --card:#160F10;
-  --text:#F0E8DC;
-  --muted:#9A8878;
-  --border:rgba(212,168,67,0.18);
+  --red: #C0392B;
+  --red-deep: #922B21;
+  --red-glow: rgba(192,57,43,0.15);
+  --gold: #D4A843;
+  --gold-dim: rgba(212,168,67,0.3);
+  --black: #080608;
+  --dark: #100D0E;
+  --card: #160F10;
+  --border: rgba(212,168,67,0.18);
+  --text: #F0E8DC;
+  --muted: #9A8878;
+  --cream: #F5EDD8;
 }
 
-*{margin:0;padding:0;box-sizing:border-box;}
-body{
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* grain */
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:9998;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 20px 64px;
+  background: linear-gradient(to bottom, rgba(8,6,8,0.97) 0%, transparent 100%);
+}
+.nav-logo {
+  display:flex; align-items:baseline; gap:10px;
+}
+.nav-logo-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.6rem; color: var(--red);
+  letter-spacing: 4px;
+}
+.nav-logo-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--muted);
+}
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a {
+  color: var(--muted); text-decoration:none;
+  font-size: 0.72rem; letter-spacing: 2.5px; text-transform:uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-reserve {
+  border: 1px solid var(--red);
+  color: var(--red); background: transparent;
+  padding: 10px 28px; font-family:'DM Sans',sans-serif;
+  font-size: 0.7rem; letter-spacing: 2px; text-transform:uppercase;
+  cursor:pointer; transition:all 0.3s; text-decoration:none;
+}
+.nav-reserve:hover { background:var(--red); color:#fff; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  background: radial-gradient(ellipse at 50% 40%, #1C0A0B 0%, var(--black) 65%);
+}
+.hero-lantern-left, .hero-lantern-right {
+  position:absolute; top:0;
+  width: 2px; height: 180px;
+  background: linear-gradient(to bottom, transparent, var(--red), transparent);
+  opacity: 0.4;
+  animation: lanternSway 4s ease-in-out infinite;
+}
+.hero-lantern-left { left: 15%; }
+.hero-lantern-right { right: 15%; animation-delay: 2s; }
+@keyframes lanternSway {
+  0%,100% { transform: rotate(-2deg); opacity:0.3; }
+  50% { transform: rotate(2deg); opacity:0.6; }
+}
+
+.hero-pattern {
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(192,57,43,0.07) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(212,168,67,0.05) 0%, transparent 35%);
+}
+
+/* Chinese character watermark */
+.hero-watermark {
+  position:absolute; font-family:'Noto Serif SC',serif;
+  font-size: 28vw; color: rgba(192,57,43,0.03);
+  font-weight:900; user-select:none; pointer-events:none;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  white-space:nowrap;
+}
+
+.hero-content {
+  position:relative; z-index:2;
+  text-align:center; padding:20px;
+  animation: heroFadeUp 1.4s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes heroFadeUp {
+  from { opacity:0; transform:translateY(40px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.hero-eyebrow {
+  font-size: 0.65rem; letter-spacing: 6px; text-transform:uppercase;
+  color: var(--gold); margin-bottom:28px;
+  display:inline-flex; align-items:center; gap:16px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content:''; width:40px; height:1px; background:var(--gold); display:block;
+}
+
+.hero-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight:900; color: var(--red);
+  line-height:1; margin-bottom:8px;
+  text-shadow: 0 0 80px rgba(192,57,43,0.4), 0 4px 30px rgba(0,0,0,0.8);
+  animation: heroFadeUp 1.4s cubic-bezier(.16,1,.3,1) 0.2s both;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight:300; letter-spacing: 10px; text-transform:uppercase;
+  color: var(--text); margin-bottom:32px;
+  animation: heroFadeUp 1.4s cubic-bezier(.16,1,.3,1) 0.35s both;
+}
+.hero-rating {
+  display:flex; align-items:center; justify-content:center;
+  gap:10px; margin-bottom:20px;
+  animation: heroFadeUp 1.4s cubic-bezier(.16,1,.3,1) 0.5s both;
+}
+.stars { color:var(--gold); font-size:1rem; letter-spacing:3px; }
+.rating-score { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--gold); }
+.rating-ct { font-size:0.75rem; color:var(--muted); }
+.hero-loc {
+  font-size:0.75rem; color:var(--muted); letter-spacing:1.5px;
+  margin-bottom:48px;
+  animation: heroFadeUp 1.4s cubic-bezier(.16,1,.3,1) 0.6s both;
+}
+.hero-ctas {
+  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  animation: heroFadeUp 1.4s cubic-bezier(.16,1,.3,1) 0.75s both;
+}
+.btn-red {
+  background:var(--red); color:#fff;
+  padding:15px 48px; border:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; font-weight:500;
+  cursor:pointer; transition:all 0.3s; text-decoration:none; display:inline-block;
+}
+.btn-red:hover { background:var(--red-deep); transform:translateY(-2px); box-shadow:0 8px 30px rgba(192,57,43,0.4); }
+.btn-ghost {
+  background:transparent; border:1px solid rgba(240,232,220,0.2);
+  color:var(--text); padding:15px 48px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;
+  cursor:pointer; transition:all 0.3s; text-decoration:none; display:inline-block;
+}
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+.hero-scroll {
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+.scroll-line { width:1px; height:40px; background:linear-gradient(to bottom, var(--gold), transparent); }
+
+/* ── INFO BAR ── */
+.info-bar {
+  background:var(--card);
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  display:flex; justify-content:center; flex-wrap:wrap; gap:0;
+}
+.info-cell {
+  padding:26px 48px; text-align:center;
+  border-right:1px solid var(--border);
+  flex:1; min-width:160px;
+}
+.info-cell:last-child { border-right:none; }
+.info-cell-label {
+  font-size:0.6rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--red); margin-bottom:7px;
+}
+.info-cell-val { font-size:0.88rem; font-weight:300; color:var(--text); }
+.info-cell-val a { color:var(--text); text-decoration:none; }
+.info-cell-val a:hover { color:var(--gold); }
+
+/* ── SECTION BASE ── */
+section { padding: 96px 64px; }
+.section-intro { text-align:center; margin-bottom:64px; }
+.section-kicker {
+  font-size:0.6rem; letter-spacing:5px; text-transform:uppercase;
+  color:var(--red); margin-bottom:16px; display:block;
+}
+.section-heading {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(2.2rem,4vw,3.6rem); font-weight:600;
+  color:var(--text); line-height:1.1;
+}
+.section-heading em { font-style:italic; color:var(--gold); }
+.section-rule {
+  display:flex; align-items:center; justify-content:center;
+  gap:16px; margin-top:20px;
+}
+.section-rule::before, .section-rule::after {
+  content:''; flex:1; max-width:100px; height:1px;
+  background:linear-gradient(to right, transparent, var(--gold));
+}
+.section-rule::after { background:linear-gradient(to left, transparent, var(--gold)); }
+.rule-diamond { color:var(--gold); font-size:0.8rem; }
+
+/* fade in */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+/* ── ABOUT ── */
+#about { background:var(--dark); }
+.about-layout {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:center; max-width:1100px; margin:0 auto;
+}
+.about-copy p {
+  font-size:0.95rem; line-height:2; color:var(--muted);
+  margin-bottom:20px; font-weight:300;
+}
+.about-copy p strong { color:var(--gold); }
+.about-badges {
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:32px;
+}
+.badge {
+  border:1px solid var(--border); padding:8px 20px;
+  font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted);
+  transition:all 0.3s;
+}
+.badge:hover { border-color:var(--red); color:var(--red); }
+.about-numbers {
+  display:grid; grid-template-columns:1fr 1fr; gap:2px;
+}
+.num-card {
+  background:var(--card); padding:40px 32px; text-align:center;
+  border:1px solid var(--border); transition:border-color 0.3s;
+}
+.num-card:hover { border-color:var(--red); }
+.num-val {
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.2rem; font-weight:700; color:var(--red);
+  display:block; line-height:1;
+}
+.num-lbl {
+  font-size:0.62rem; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--muted); display:block; margin-top:10px;
+}
+
+/* ── MENU ── */
+#menu { background:var(--black); }
+.menu-tabs {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:6px; margin-bottom:56px;
+}
+.tab {
+  background:transparent; border:1px solid var(--border);
+  color:var(--muted); padding:10px 22px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.68rem; letter-spacing:2px; text-transform:uppercase;
+  cursor:pointer; transition:all 0.25s;
+}
+.tab:hover { border-color:var(--red); color:var(--red); }
+.tab.on { background:var(--red); border-color:var(--red); color:#fff; font-weight:500; }
+
+.menu-pane { display:none; max-width:960px; margin:0 auto; animation:paneFade 0.45s ease both; }
+.menu-pane.on { display:block; }
+@keyframes paneFade { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.menu-group { margin-bottom:48px; }
+.menu-group-title {
+  font-size:0.6rem; letter-spacing:4px; text-transform:uppercase;
+  color:var(--red); margin-bottom:4px;
+  padding-left:14px; border-left:2px solid var(--red);
+  margin-top:36px;
+}
+.menu-group-title:first-child { margin-top:0; }
+
+.dish {
+  display:flex; align-items:baseline;
+  padding:15px 0; border-bottom:1px solid rgba(212,168,67,0.08);
+  transition:all 0.2s; gap:10px;
+}
+.dish:hover { padding-left:6px; border-bottom-color:rgba(212,168,67,0.25); }
+.dish-name { font-size:0.9rem; color:var(--text); font-weight:300; flex:none; max-width:55%; }
+.dish-desc { font-size:0.75rem; color:var(--muted); font-style:italic; flex:1; padding:0 12px; line-height:1.4; }
+.dish-price { color:var(--gold); font-size:0.85rem; font-weight:500; white-space:nowrap; flex:none; }
+
+.note-tag {
+  display:inline-block; font-size:0.6rem; letter-spacing:1.5px; text-transform:uppercase;
+  background:rgba(192,57,43,0.15); border:1px solid rgba(192,57,43,0.3);
+  color:var(--red); padding:2px 8px; margin-left:8px; vertical-align:middle;
+}
+
+/* ── CONTACT ── */
+#contact { background:var(--dark); }
+.contact-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:56px; max-width:1000px; margin:0 auto;
+}
+.cinfo-item {
+  display:flex; gap:18px; align-items:flex-start;
+  padding:24px; border:1px solid var(--border);
+  margin-bottom:14px; transition:border-color 0.3s;
+}
+.cinfo-item:hover { border-color:var(--red); }
+.cinfo-icon { font-size:1.3rem; flex-shrink:0; }
+.cinfo-label { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--red); margin-bottom:6px; }
+.cinfo-val { font-size:0.88rem; font-weight:300; color:var(--text); line-height:1.7; }
+.cinfo-val a { color:var(--text); text-decoration:none; }
+.cinfo-val a:hover { color:var(--gold); }
+.map-box {
+  background:var(--card); border:1px solid var(--border);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:340px; text-align:center; padding:48px 36px; gap:16px;
+}
+.map-box-icon { font-size:3rem; }
+.map-box-name { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--text); }
+.map-box-addr { font-size:0.78rem; color:var(--muted); line-height:1.8; }
+.map-box-btn {
+  margin-top:20px;
+  display:inline-block; background:var(--red); color:#fff;
+  padding:12px 36px; text-decoration:none;
+  font-size:0.68rem; letter-spacing:2.5px; text-transform:uppercase; font-weight:500;
+  transition:background 0.3s;
+}
+.map-box-btn:hover { background:var(--red-deep); }
+
+/* ── FOOTER ── */
+footer {
   background:var(--black);
-  color:var(--text);
-  font-family:DM Sans,sans-serif;
-}
-
-nav{
-  position:fixed;top:0;width:100%;
-  padding:20px;
-  background:#000;
-  display:flex;justify-content:space-between;
-  z-index:10;
-}
-
-nav a{color:white;text-decoration:none;}
-
-section{padding:100px 40px;}
-
-.hero{
+  border-top:1px solid var(--border);
+  padding:64px 64px 36px;
   text-align:center;
-  padding-top:140px;
+}
+.footer-cn {
+  font-family:'Noto Serif SC',serif;
+  font-size:2.4rem; color:var(--red); letter-spacing:6px;
+  margin-bottom:4px;
+}
+.footer-en {
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.85rem; letter-spacing:6px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:36px;
+}
+.footer-nav {
+  display:flex; justify-content:center; gap:40px;
+  list-style:none; margin-bottom:36px; flex-wrap:wrap;
+}
+.footer-nav a {
+  color:var(--muted); text-decoration:none;
+  font-size:0.68rem; letter-spacing:2px; text-transform:uppercase;
+  transition:color 0.3s;
+}
+.footer-nav a:hover { color:var(--gold); }
+.footer-bottom {
+  font-size:0.7rem; color:rgba(154,136,120,0.35);
+  border-top:1px solid var(--border); padding-top:24px; margin-top:8px;
 }
 
-.hero h1{
-  font-size:3rem;
-  color:var(--red);
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav { padding:16px 20px; }
+  .nav-links { display:none; }
+  section { padding:64px 20px; }
+  .info-bar { flex-direction:column; }
+  .info-cell { border-right:none; border-bottom:1px solid var(--border); }
+  .about-layout, .contact-wrap { grid-template-columns:1fr; gap:40px; }
+  .about-numbers { grid-template-columns:1fr 1fr; }
+  footer { padding:48px 20px 28px; }
+  .dish { flex-wrap:wrap; }
+  .dish-desc { display:none; }
 }
-
-/* MENU */
-#menu{background:var(--dark);}
-.tabs{
-  display:flex;flex-wrap:wrap;
-  gap:10px;justify-content:center;
-  margin-bottom:40px;
-}
-.tab{
-  padding:10px 18px;
-  border:1px solid var(--border);
-  cursor:pointer;
-  color:var(--muted);
-}
-.tab.active{
-  background:var(--red);
-  color:#fff;
-}
-
-.panel{display:none;max-width:900px;margin:auto;}
-.panel.active{display:block;}
-
-.item{
-  border-bottom:1px solid var(--border);
-  padding:12px 0;
-}
-.name{font-weight:500;}
-.desc{font-size:0.8rem;color:var(--muted);}
-.price{color:var(--gold);font-weight:bold;}
 </style>
 </head>
-
 <body>
 
+<!-- NAV -->
 <nav>
-  <div><b>CNS Style Menu</b></div>
-  <div><a href="#menu">Menu</a></div>
+  <div class="nav-logo">
+    <span class="nav-logo-cn">CNS</span>
+    <span class="nav-logo-en">Chinese Restaurant</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-reserve">Reservations</a>
 </nav>
 
-<div class="hero">
-  <h1>Milmasthon Restaurant</h1>
-  <p>Full Premium Menu Website</p>
-</div>
-
-<section id="menu">
-
-<div class="tabs">
-  <div class="tab active" onclick="openTab('soups')">Soups</div>
-  <div class="tab" onclick="openTab('starters')">Starters</div>
-  <div class="tab" onclick="openTab('noodles')">Noodles</div>
-  <div class="tab" onclick="openTab('rice')">Rice</div>
-  <div class="tab" onclick="openTab('fish')">Fish</div>
-  <div class="tab" onclick="openTab('prawns')">Prawns</div>
-  <div class="tab" onclick="openTab('chicken')">Chicken</div>
-  <div class="tab" onclick="openTab('beef')">Beef</div>
-  <div class="tab" onclick="openTab('dessert')">Dessert</div>
-</div>
-
-<!-- SOUPS -->
-<div class="panel active" id="soups">
-  <div class="item"><div class="name">Chicken Vegetable Soup</div><div class="desc">Chicken broth, carrot, cabbage, mushrooms, scallion</div><div class="price">PKR 350</div></div>
-  <div class="item"><div class="name">19B Special Soup</div><div class="desc">Chicken, prawn, fish, egg, mushrooms, soy sauce</div><div class="price">PKR 350</div></div>
-  <div class="item"><div class="name">Tom Yum Goong Prawn Soup</div><div class="desc">Prawn, lemongrass, chili, lime</div><div class="price">PKR 400</div></div>
-  <div class="item"><div class="name">Chicken Thai Soup</div><div class="desc">Chicken, ginger, lemon, green chili</div><div class="price">PKR 350</div></div>
-  <div class="item"><div class="name">Wonton Noodle Soup</div><div class="desc">Wonton, noodles, vegetables</div><div class="price">PKR 350</div></div>
-</div>
-
-<!-- STARTERS -->
-<div class="panel" id="starters">
-  <div class="item"><div class="name">Dhaka Fried Fish</div><div class="price">PKR 700</div></div>
-  <div class="item"><div class="name">Tempura Prawns</div><div class="price">PKR 750</div></div>
-  <div class="item"><div class="name">Chicken Strips</div><div class="price">PKR 680</div></div>
-  <div class="item"><div class="name">Fried Wonton</div><div class="price">PKR 450</div></div>
-  <div class="item"><div class="name">Dynamite Prawns</div><div class="price">PKR 780</div></div>
-  <div class="item"><div class="name">Dynamite Chicken</div><div class="price">PKR 700</div></div>
-</div>
-
-<!-- NOODLES -->
-<div class="panel" id="noodles">
-  <div class="item"><div class="name">Pad Thai Noodles</div><div class="price">PKR 600</div></div>
-  <div class="item"><div class="name">Chicken Chowmein</div><div class="price">PKR 500</div></div>
-  <div class="item"><div class="name">Vegetable Chowmein</div><div class="price">PKR 480</div></div>
-  <div class="item"><div class="name">Beef Chilli Chowmein</div><div class="price">PKR 580</div></div>
-</div>
-
-<!-- RICE -->
-<div class="panel" id="rice">
-  <div class="item"><div class="name">Egg Fried Rice</div><div class="price">PKR 450</div></div>
-  <div class="item"><div class="name">Chicken Fried Rice</div><div class="price">PKR 480</div></div>
-  <div class="item"><div class="name">Prawn Fried Rice</div><div class="price">PKR 550</div></div>
-</div>
-
-<!-- FISH -->
-<div class="panel" id="fish">
-  <div class="item"><div class="name">Fish Manchurian</div><div class="price">PKR 780</div></div>
-  <div class="item"><div class="name">Sweet & Sour Fish</div><div class="price">PKR 780</div></div>
-  <div class="item"><div class="name">Steam Fish</div><div class="price">PKR 1380</div></div>
-</div>
-
-<!-- PRAWNS -->
-<div class="panel" id="prawns">
-  <div class="item"><div class="name">Prawn Manchurian</div><div class="price">PKR 780</div></div>
-  <div class="item"><div class="name">Kung Pao Prawn</div><div class="price">PKR 780</div></div>
-</div>
-
-<!-- CHICKEN -->
-<div class="panel" id="chicken">
-  <div class="item"><div class="name">Chicken Manchurian</div><div class="price">PKR 680</div></div>
-  <div class="item"><div class="name">Sweet & Sour Chicken</div><div class="price">PKR 680</div></div>
-  <div class="item"><div class="name">Dragon Chicken</div><div class="price">PKR 780</div></div>
-</div>
-
-<!-- BEEF -->
-<div class="panel" id="beef">
-  <div class="item"><div class="name">Beef Chilli Dry</div><div class="price">PKR 780</div></div>
-  <div class="item"><div class="name">Beef Manchurian</div><div class="price">PKR 780</div></div>
-</div>
-
-<!-- DESSERT -->
-<div class="panel" id="dessert">
-  <div class="item"><div class="name">Chocolate Fudge Cake</div><div class="price">PKR 380</div></div>
-  <div class="item"><div class="name">Ice Cream</div><div class="price">PKR 400</div></div>
-</div>
-
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-watermark">食</div>
+  <div class="hero-lantern-left"></div>
+  <div class="hero-lantern-right"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">DHA Phase 5 · Karachi</div>
+    <div class="hero-cn">CNS</div>
+    <div class="hero-title">Chinese Restaurant</div>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-score">4.8</span>
+      <span class="rating-ct">(718 Reviews)</span>
+    </div>
+    <div class="hero-loc">30/C Stadium Commercial Lane 3, Khayaban-e-Shamsheer, DHA Phase 5, Karachi</div>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-red">Explore Menu</a>
+      <a href="#contact" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
 </section>
 
-<script>
-function openTab(id){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  event.target.classList.add('active');
-}
-</script>
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-cell">
+    <div class="info-cell-label">Cuisine</div>
+    <div class="info-cell-val">Authentic Chinese</div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-label">Rating</div>
+    <div class="info-cell-val">⭐ 4.8 / 5 — 718 Reviews</div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-label">Hours</div>
+    <div class="info-cell-val">Open · Closes 12 AM</div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-label">Price Range</div>
+    <div class="info-cell-val">Rs. 1,000 – 5,000 / person</div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-label">Location</div>
+    <div class="info-cell-val">DHA Phase 5, Karachi</div>
+  </div>
+</div>
 
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-intro reveal">
+    <span class="section-kicker">Our Story</span>
+    <h2 class="section-heading">A Legacy of <em>Authentic</em> Flavour</h2>
+    <div class="section-rule"><span class="rule-diamond">◆</span></div>
+  </div>
+  <div class="about-layout reveal">
+    <div class="about-copy">
+      <p>Tucked into the heart of <strong>DHA Phase 5, Karachi</strong>, CNS Chinese Restaurant has earned its place as one of the city's most beloved dining destinations — holding a remarkable <strong>4.8-star rating</strong> from over 718 guests.</p>
+      <p>From delicate <strong>hand-folded wontons</strong> and fragrant tom yum broths to sizzling wok-fried seafood and showstopping whole fish preparations — every dish at CNS is a masterclass in balance, heat, and depth.</p>
+      <p>Whether you're craving a comforting bowl of noodle soup, sharing a feast of seafood platters, or indulging in crispy dynamite prawns, CNS delivers an experience that is <strong>unmistakably Chinese, unmistakably Karachi</strong>.</p>
+      <div class="about-badges">
+        <span class="badge">Dine-In</span>
+        <span class="badge">Takeout</span>
+        <span class="badge">Delivery</span>
+        <span class="badge">Family Dining</span>
+        <span class="badge">Seafood Specialist</span>
+      </div>
+    </div>
+    <div class="about-numbers">
+      <div class="num-card">
+        <span class="num-val">4.8</span>
+        <span class="num-lbl">Google Rating</span>
+      </div>
+      <div class="num-card">
+        <span class="num-val">718+</span>
+        <span class="num-lbl">Reviews</span>
+      </div>
+      <div class="num-card">
+        <span class="num-val">80+</span>
+        <span class="num-lbl">Menu Items</span>
+      </div>
+      <div class="num-card">
+        <span class="num-val">12 AM</span>
+        <span class="num-lbl">Open Late</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-intro reveal">
+    <span class="section-kicker">Culinary Journey</span>
+    <h2 class="section-heading">The <em>Full</em> Menu</h2>
+    <div class="section-rule"><span class="rule-diamond">◆</span></div>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="tab on" onclick="switchTab(this,'soups')">Soups</button>
+    <button class="tab" onclick="switchTab(this,'starters')">Starters</button>
+    <button class="tab" onclick="switchTab(this,'noodles')">Noodles</button>
+    <button class="tab" onclick="switchTab(this,'chopsuey')">Chop Suey</button>
+    <button class="tab" onclick="switchTab(this,'rice')">Fried Rice</button>
+    <button class="tab" onclick="switchTab(this,'fish')">Fish</button>
+    <button class="tab" onclick="switchTab(this,'prawns')">Prawns</button>
+    <button class="tab" onclick="switchTab(this,'crab')">Crab</button>
+    <button class="tab" onclick="switchTab(this,'desserts')">Desserts</button>
+  </div>
+
+  <!-- SOUPS -->
+  <div class="menu-pane on" id="pane-soups">
+    <div class="dish"><span class="item-name dish-name">Chicken Vegetables Soup</span><span class="dish-desc">Chicken broth, carrot, cabbage, mushrooms, scallion · Thin texture · Single Rs.350 / Half Rs.650 / Full Rs.850</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">19B Special Soup</span><span class="dish-desc">Chicken, prawn, fish, carrot, black mushrooms, bean curd, egg, dark soy, black pepper · Thick texture · Single Rs.350 / Half Rs.750 / Full Rs.950</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">Tom Yum Goong Prawn Soup</span><span class="dish-desc">Prawn, tomyam paste, chili flake, cilantro, galangal, lemon & lemongrass · Single Rs.400 / Half Rs.850 / Full Rs.1000</span><span class="dish-price">from Rs. 400</span></div>
+    <div class="dish"><span class="item-name dish-name">Tom Yum Kai Chicken Soup</span><span class="dish-desc">Chicken, tomyam paste, chili flake, cilantro, galangal, lemon & lemongrass · Single Rs.400 / Half Rs.850 / Full Rs.1100</span><span class="dish-price">from Rs. 400</span></div>
+    <div class="dish"><span class="item-name dish-name">Chicken Thai Soup</span><span class="dish-desc">Sliced chicken, green chilli, ginger, lemon, light seasoning · Thin texture · Single Rs.350 / Half Rs.650 / Full Rs.850</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">Wonton Noodle Soup</span><span class="dish-desc">Wonton, noodle, carrot, cabbage, scallion, cilantro · Clear texture · Single Rs.350 / Half Rs.650 / Full Rs.850</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">Crab Corn Soup</span><span class="dish-desc">Two serving sizes available</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">Hot & Sour Red Soup</span><span class="dish-desc">Two serving sizes available</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">Hot & Sour White Soup</span><span class="dish-desc">Two serving sizes available</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="dish"><span class="item-name dish-name">Chicken Corn Soup</span><span class="dish-desc">Two serving sizes available</span><span class="dish-price">from Rs. 350</span></div>
+  </div>
+
+  <!-- STARTERS -->
+  <div class="menu-pane" id="pane-starters">
+    <div class="menu-group-title">Fried Starters</div>
+    <div class="dish"><span class="dish-name">Dhaka Fried Fish</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 700</span></div>
+    <div class="dish"><span class="dish-name">Tempura Prawns</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 750</span></div>
+    <div class="dish"><span class="dish-name">Chicken Strips</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 680</span></div>
+    <div class="dish"><span class="dish-name">Fried Prawn Balls</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 700</span></div>
+    <div class="dish"><span class="dish-name">Fried Stuffed Cheese & Chicken</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 700</span></div>
+    <div class="dish"><span class="dish-name">Special Tiger Prawns</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 750</span></div>
+    <div class="dish"><span class="dish-name">Fried Finger Fish</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 700</span></div>
+    <div class="dish"><span class="dish-name">Butterfly Prawn</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 500</span></div>
+    <div class="dish"><span class="dish-name">Fried Fish in Chips</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 550</span></div>
+    <div class="menu-group-title">Rolls & Dumplings</div>
+    <div class="dish"><span class="dish-name">Chicken Egg Roll</span><span class="dish-desc">Julienne chicken, carrot, cabbage, dry onion, garlic, ginger, white pepper · 1pc Rs.300 / 3pcs Rs.780</span><span class="dish-price">from Rs. 300</span></div>
+    <div class="dish"><span class="dish-name">Fried Wonton</span><span class="dish-desc">Chicken, carrot, scallion, ginger, soy sauce, white pepper · 4pcs Rs.450 / 10pcs Rs.850</span><span class="dish-price">from Rs. 450</span></div>
+    <div class="dish"><span class="dish-name">Steam Dumplings</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 540</span></div>
+    <div class="menu-group-title">Signatures & Specials</div>
+    <div class="dish"><span class="dish-name">Dynamite Prawns <span class="note-tag">Signature</span></span><span class="dish-desc">Battered shrimp in spicy signature sauce · 6pcs Rs.780 / 12pcs Rs.1180</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Dynamite Chicken</span><span class="dish-desc">Cheddar cheese, white pepper, cilantro, lightly battered & golden fried · 3pcs Rs.700 / 6pcs Rs.1180</span><span class="dish-price">from Rs. 700</span></div>
+    <div class="dish"><span class="dish-name">Stuffed Cheese in Chicken</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 700</span></div>
+    <div class="dish"><span class="dish-name">Chicken Drumstick</span><span class="dish-desc">Garlic, ginger, onion, green chilli, white pepper, starch · 2pcs Rs.350 / 8pcs Rs.1080</span><span class="dish-price">from Rs. 350</span></div>
+    <div class="menu-group-title">Sides</div>
+    <div class="dish"><span class="dish-name">French Fries</span><span class="dish-desc"></span><span class="dish-price">Rs. 390</span></div>
+    <div class="dish"><span class="dish-name">Spicy Potato Cheese Balls</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 300</span></div>
+    <div class="dish"><span class="dish-name">Spicy Honey Wings</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 480</span></div>
+    <div class="dish"><span class="dish-name">Prawns on Toast</span><span class="dish-desc"></span><span class="dish-price">Rs. 700</span></div>
+  </div>
+
+  <!-- NOODLES -->
+  <div class="menu-pane" id="pane-noodles">
+    <div class="dish"><span class="dish-name">Pad Thai Noodles</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 600</span></div>
+    <div class="dish"><span class="dish-name">Chicken Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 500</span></div>
+    <div class="dish"><span class="dish-name">Szechuan Chicken Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 580</span></div>
+    <div class="dish"><span class="dish-name">Vegetable Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 480</span></div>
+    <div class="dish"><span class="dish-name">Mix Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 550</span></div>
+    <div class="dish"><span class="dish-name">Beef Chilli Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 580</span></div>
+    <div class="dish"><span class="dish-name">Prawn Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 580</span></div>
+    <div class="dish"><span class="dish-name">Stir Fried Juiciest Chicken Chowmein</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 580</span></div>
+  </div>
+
+  <!-- CHOP SUEY -->
+  <div class="menu-pane" id="pane-chopsuey">
+    <div class="dish"><span class="dish-name">Chinese Chop Suey</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 580</span></div>
+    <div class="dish"><span class="dish-name">American Chop Suey</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 600</span></div>
+    <div class="dish"><span class="dish-name">Szechuan Chop Suey</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 600</span></div>
+  </div>
+
+  <!-- RICE -->
+  <div class="menu-pane" id="pane-rice">
+    <div class="dish"><span class="dish-name">Egg Fried Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 450</span></div>
+    <div class="dish"><span class="dish-name">Vegetable Fried Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 400</span></div>
+    <div class="dish"><span class="dish-name">Chicken Fried Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 480</span></div>
+    <div class="dish"><span class="dish-name">Beef Chilli Fried Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 480</span></div>
+    <div class="dish"><span class="dish-name">Garlic Fried Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 400</span></div>
+    <div class="dish"><span class="dish-name">Prawn Fried Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 550</span></div>
+    <div class="dish"><span class="dish-name">Steamed Rice</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 350</span></div>
+  </div>
+
+  <!-- FISH -->
+  <div class="menu-pane" id="pane-fish">
+    <div class="dish"><span class="dish-name">Fish Chilli Vegetables</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Steam Fish</span><span class="dish-desc">Single serving</span><span class="dish-price">Rs. 1,380</span></div>
+    <div class="dish"><span class="dish-name">Fish Tamarind Sauce</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Fish Manchurian</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Sweet & Sour Fish</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Crispy Finger Fish in Red Sauce</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Fish Garlic Sauce</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Fish Hot Garlic Sauce</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Whole Fish in Spicy Red Sauce</span><span class="dish-desc">Single serving</span><span class="dish-price">Rs. 1,400</span></div>
+  </div>
+
+  <!-- PRAWNS -->
+  <div class="menu-pane" id="pane-prawns">
+    <div class="dish"><span class="dish-name">Prawn Manchurian</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Sweet & Sour Prawn</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Prawn Chilli Vegetable</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Kung Pao Prawn</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+    <div class="dish"><span class="dish-name">Prawn Garlic Sauce</span><span class="dish-desc">Two serving sizes</span><span class="dish-price">from Rs. 780</span></div>
+  </div>
+
+  <!-- CRAB -->
+  <div class="menu-pane" id="pane-crab">
+    <div class="dish"><span class="dish-name">Fried Crabs</span><span class="dish-desc">Single serving size</span><span class="dish-price">Rs. 1,080</span></div>
+    <div class="dish"><span class="dish-name">Stir Fried Crabs</span><span class="dish-desc">Single serving size</span><span class="dish-price">Rs. 1,080</span></div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="menu-pane" id="pane-desserts">
+    <div class="dish"><span class="dish-name">Chocolate Fudge Cake</span><span class="dish-desc"></span><span class="dish-price">Rs. 380</span></div>
+    <div class="dish"><span class="dish-name">Ice Cream</span><span class="dish-desc"></span><span class="dish-price">Rs. 400</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-intro reveal">
+    <span class="section-kicker">Find Us</span>
+    <h2 class="section-heading">Visit <em>CNS</em></h2>
+    <div class="section-rule"><span class="rule-diamond">◆</span></div>
+  </div>
+  <div class="contact-wrap reveal">
+    <div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">📍</div>
+        <div>
+          <div class="cinfo-label">Address</div>
+          <div class="cinfo-val">30/C Stadium Commercial Lane 3<br>Khayaban-e-Shamsheer, DHA Phase 5<br>Stadium Commercial Area, Karachi 75500</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">🕐</div>
+        <div>
+          <div class="cinfo-label">Hours</div>
+          <div class="cinfo-val">Open Daily · Closes 12 AM<br><span style="color:var(--red);font-size:0.8rem;">Late-night dining available</span></div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">💰</div>
+        <div>
+          <div class="cinfo-label">Price Range</div>
+          <div class="cinfo-val">Rs. 1,000 – 5,000 per person</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">⭐</div>
+        <div>
+          <div class="cinfo-label">Rating</div>
+          <div class="cinfo-val">4.8 / 5 — 718 Google Reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="map-box">
+      <div class="map-box-icon">🗺️</div>
+      <div class="map-box-name">CNS Chinese Restaurant</div>
+      <div class="map-box-addr">30/C Stadium Commercial Lane 3<br>Khayaban-e-Shamsheer, DHA Phase 5<br>Karachi, Pakistan 75500</div>
+      <a href="https://maps.google.com/?q=CNS+Chinese+Restaurant+DHA+Phase+5+Karachi" target="_blank" class="map-box-btn">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cn">CNS</div>
+  <div class="footer-en">Chinese Restaurant · DHA Karachi</div>
+  <ul class="footer-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-bottom">© 2026 CNS Chinese Restaurant · 30/C Stadium Commercial Lane 3, DHA Phase 5, Karachi · All Rights Reserved</div>
+</footer>
+
+<script>
+  function switchTab(btn, id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('.menu-pane').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('pane-' + id).classList.add('on');
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
 </body>
 </html>
